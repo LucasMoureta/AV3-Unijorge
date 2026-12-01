@@ -1,0 +1,78 @@
+.auth-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px;
+  border: 1px solid #d5deeb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(11, 31, 58, 0.12);
+}
+
+.auth-card h2 {
+  margin-top: 0;
+  color: #102a43;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.auth-card label {
+  color: #334155;
+  font-weight: 700;
+}
+
+.auth-card input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1px solid #b8c7d9;
+  border-radius: 10px;
+  font: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.auth-card input:focus {
+  border-color: #174a73;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(23, 74, 115, 0.16);
+}
+
+.submit-button {
+  justify-self: start;
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 24px;
+  background: #102a43;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(16, 42, 67, 0.2);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #174a73;
+  box-shadow: 0 8px 18px rgba(16, 42, 67, 0.26);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.submit-button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.mensagem.erro {
+  color: #b91c1c;
+}

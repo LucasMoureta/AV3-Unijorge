@@ -1,0 +1,41 @@
+@if (autenticado) {
+  <section class="auth-card">
+    <h2>Sessão já iniciada</h2>
+    <p>Seu acesso já está ativo. Use o botão Perfil no menu para continuar.</p>
+  </section>
+} @else {
+  <section class="auth-card">
+    <h2>Entrar</h2>
+    <p>Informe suas credenciais para acessar seu perfil.</p>
+
+    <form (ngSubmit)="entrar()">
+      <label for="usuario">Usuário</label>
+      <input
+        id="usuario"
+        name="usuario"
+        type="text"
+        autocomplete="username"
+        [(ngModel)]="usuario"
+        required
+      />
+
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        name="senha"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="senha"
+        required
+      />
+
+      @if (erro) {
+        <p class="mensagem erro" role="alert">{{ erro }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="carregando">
+        {{ carregando ? 'Entrando…' : 'Entrar' }}
+      </button>
+    </form>
+  </section>
+}

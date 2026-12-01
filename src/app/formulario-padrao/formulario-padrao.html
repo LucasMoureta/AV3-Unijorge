@@ -1,0 +1,146 @@
+<section class="formulario-padrao">
+  <h2>Formulário Padrão</h2>
+  <p class="introducao">Preencha todos os campos obrigatórios. As observações são opcionais.</p>
+
+  <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+    <fieldset>
+      <legend>IDENTIFICAÇÃO</legend>
+      <div class="campos-grid">
+        <div class="campo">
+          <label for="nome-completo">Nome completo</label>
+          <input id="nome-completo" type="text" autocomplete="name" formControlName="nomeCompleto" />
+          @if (erroCampo('nomeCompleto')) {
+            <small class="erro">{{ erroCampo('nomeCompleto') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="data-nascimento">Data de nascimento</label>
+          <input id="data-nascimento" type="date" [max]="hoje" formControlName="dataNascimento" />
+          @if (erroCampo('dataNascimento')) {
+            <small class="erro">{{ erroCampo('dataNascimento') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="genero">Gênero</label>
+          <select id="genero" formControlName="genero">
+            <option value="">Selecione</option>
+            @for (genero of generos; track genero) {
+              <option [value]="genero">{{ genero }}</option>
+            }
+          </select>
+          @if (erroCampo('genero')) {
+            <small class="erro">{{ erroCampo('genero') }}</small>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>CONTATO</legend>
+      <div class="campos-grid">
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" autocomplete="email" formControlName="email" />
+          @if (erroCampo('email')) {
+            <small class="erro">{{ erroCampo('email') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" type="tel" inputmode="tel" autocomplete="tel" formControlName="telefone" />
+          @if (erroCampo('telefone')) {
+            <small class="erro">{{ erroCampo('telefone') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="cep">CEP</label>
+          <input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" formControlName="cep" />
+          @if (erroCampo('cep')) {
+            <small class="erro">{{ erroCampo('cep') }}</small>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>VÍNCULO ACADÊMICO</legend>
+      <div class="campos-grid">
+        <div class="campo">
+          <label for="vinculo">Vínculo</label>
+          <select id="vinculo" formControlName="vinculo">
+            <option value="">Selecione</option>
+            @for (vinculo of vinculos; track vinculo) {
+              <option [value]="vinculo">{{ vinculo }}</option>
+            }
+          </select>
+          @if (erroCampo('vinculo')) {
+            <small class="erro">{{ erroCampo('vinculo') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="curso">Curso</label>
+          <select id="curso" formControlName="curso">
+            <option value="">Selecione</option>
+            @for (curso of cursos; track curso) {
+              <option [value]="curso">{{ curso }}</option>
+            }
+          </select>
+          @if (erroCampo('curso')) {
+            <small class="erro">{{ erroCampo('curso') }}</small>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>ACESSO E PREFERÊNCIAS</legend>
+      <div class="campos-grid">
+        <div class="campo">
+          <label for="senha-formulario">Senha</label>
+          <input id="senha-formulario" type="password" autocomplete="new-password" formControlName="senha" />
+          <small class="ajuda">Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo.</small>
+          @if (erroCampo('senha')) {
+            <small class="erro">{{ erroCampo('senha') }}</small>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="repetir-senha">Repita a senha</label>
+          <input id="repetir-senha" type="password" autocomplete="new-password" formControlName="repetirSenha" />
+          @if (erroCampo('repetirSenha')) {
+            <small class="erro">{{ erroCampo('repetirSenha') }}</small>
+          } @else if (senhasDiferentes) {
+            <small class="erro">As senhas não conferem.</small>
+          }
+        </div>
+
+        <label class="preferencia" for="receber-emails">
+          <input id="receber-emails" type="checkbox" formControlName="receberEmails" />
+          Quero receber e-mails da instituição
+        </label>
+
+        <div class="campo campo-largo">
+          <label for="observacoes">Observações <span>(opcional)</span></label>
+          <textarea id="observacoes" rows="4" maxlength="500" formControlName="observacoes"></textarea>
+          @if (erroCampo('observacoes')) {
+            <small class="erro">{{ erroCampo('observacoes') }}</small>
+          }
+        </div>
+      </div>
+    </fieldset>
+
+    @if (mensagem) {
+      <p class="sucesso" role="status">{{ mensagem }}</p>
+    }
+
+    <div class="acoes-formulario">
+      <button class="botao-salvar" type="submit" [disabled]="form.invalid">Salvar</button>
+      <button class="botao-limpar" type="button" (click)="limpar()">Limpar</button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,171 @@
+.formulario-padrao {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid #d5deeb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(11, 31, 58, 0.1);
+}
+
+.formulario-padrao h2 {
+  margin: 0 0 8px;
+  color: #102a43;
+}
+
+.introducao,
+.ajuda {
+  color: #52657a;
+}
+
+.introducao {
+  margin: 0 0 22px;
+}
+
+.formulario-padrao fieldset {
+  margin: 0 0 20px;
+  padding: 20px;
+  border: 1px solid #cbd7e5;
+  border-radius: 14px;
+}
+
+.formulario-padrao legend {
+  padding: 0 8px;
+  color: #102a43;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.campos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  color: #253b53;
+  font-weight: 700;
+}
+
+.campo label span {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #b8c7d9;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #102a43;
+  font: inherit;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: #174a73;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(23, 74, 115, 0.15);
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.preferencia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #253b53;
+  font-weight: 600;
+}
+
+.preferencia input {
+  width: 18px;
+  height: 18px;
+  accent-color: #102a43;
+}
+
+.ajuda,
+.erro {
+  font-size: 0.875rem;
+}
+
+.erro {
+  color: #b91c1c;
+}
+
+.sucesso {
+  color: #166534;
+  font-weight: 700;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.acoes-formulario button {
+  min-width: 120px;
+  padding: 12px 20px;
+  border: 1px solid #102a43;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.botao-salvar {
+  background: #102a43;
+  color: #fff;
+}
+
+.botao-salvar:hover:not(:disabled) {
+  background: #174a73;
+  box-shadow: 0 5px 14px rgba(16, 42, 67, 0.2);
+}
+
+.botao-salvar:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.botao-limpar {
+  background: #fff;
+  color: #102a43;
+}
+
+.botao-limpar:hover {
+  background: #eaf1f8;
+}
+
+@media (max-width: 640px) {
+  .formulario-padrao {
+    padding: 18px;
+  }
+
+  .campos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-largo {
+    grid-column: auto;
+  }
+
+  .formulario-padrao fieldset {
+    padding: 14px;
+  }
+}

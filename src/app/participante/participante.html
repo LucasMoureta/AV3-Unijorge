@@ -1,0 +1,72 @@
+<section class="participantes">
+  <h2>Participantes de {{ evento.nome | titulo }}</h2>
+  <p>{{ evento.data | date:"EEEE, d 'de' MMMM":'UTC' }}</p>
+  <p>{{ evento.data | date:'dd/MM/yyyy':'UTC' }} · {{ evento.data | diasPara }}</p>
+
+  <form class="form-participante" (ngSubmit)="cadastrar()">
+    <div class="campo">
+      <label for="descricao-participante">Descrição</label>
+      <input
+        id="descricao-participante"
+        name="descricao"
+        type="text"
+        [(ngModel)]="novoParticipante.descricao"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="email-participante">E-mail</label>
+      <input
+        id="email-participante"
+        name="email"
+        type="email"
+        [(ngModel)]="novoParticipante.email"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="telefone-participante">Telefone</label>
+      <input
+        id="telefone-participante"
+        name="telefone"
+        type="tel"
+        [(ngModel)]="novoParticipante.telefone"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="pagamento-participante">Forma de pagamento</label>
+      <select
+        id="pagamento-participante"
+        name="formaPagamento"
+        [(ngModel)]="novoParticipante.formaPagamento"
+        required
+      >
+        <option value="pix">Pix</option>
+        <option value="cartao">Cartão de crédito</option>
+        <option value="boleto">Boleto</option>
+        <option value="dinheiro">Dinheiro</option>
+      </select>
+    </div>
+
+    <button class="btn-adicionar" type="submit">Adicionar participante</button>
+  </form>
+
+  <div class="lista-participantes">
+    <h4>Inscritos ({{ evento.participantes.length }})</h4>
+    @for (participante of evento.participantes; track participante.id) {
+      <article class="participante-card">
+        <span class="avatar">{{ participante.descricao | iniciais }}</span>
+        <strong>{{ participante.descricao }}</strong>
+        <span>{{ participante.email | mascaraEmail }}</span>
+        <span>{{ participante.telefone | telefone }}</span>
+        <span>{{ participante.formaPagamento | formaPagamento }}</span>
+      </article>
+    } @empty {
+      <p class="sem-participantes">Nenhum participante neste evento.</p>
+    }
+  </div>
+</section>

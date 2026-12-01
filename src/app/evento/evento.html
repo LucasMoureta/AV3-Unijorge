@@ -1,0 +1,122 @@
+<section class="eventos-container">
+  <h2>Cadastro de eventos</h2>
+  <p class="introducao">Cadastre um evento e, em seguida, adicione os participantes inscritos.</p>
+
+  <form class="form-evento" #formEvento="ngForm" (ngSubmit)="cadastrarEvento(formEvento)" novalidate>
+    <div class="campo">
+      <label for="nome-evento">Nome do evento</label>
+      <input id="nome-evento" name="nome" type="text" [(ngModel)]="novoEvento.nome" #nomeEvento="ngModel" required />
+      @if (nomeEvento.invalid && (nomeEvento.touched || formEvento.submitted)) {
+        <small class="erro">Informe o nome do evento.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="data-evento">Data do evento</label>
+      <input id="data-evento" name="data" type="date" [(ngModel)]="novoEvento.data" #dataEvento="ngModel" required />
+      @if (dataEvento.invalid && (dataEvento.touched || formEvento.submitted)) {
+        <small class="erro">Informe a data do evento.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="local-evento">Local</label>
+      <select
+        id="local-evento"
+        name="local"
+        [ngModel]="novoEvento.local"
+        (ngModelChange)="alterarLocal($event)"
+        #localEvento="ngModel"
+        required
+      >
+        <option value="">Selecione o local</option>
+        @for (local of locais; track local) {
+          <option [ngValue]="local">{{ local }}</option>
+        }
+      </select>
+      @if (capacidadeMaxima) {
+        <small class="ajuda">Limite deste local: {{ capacidadeMaxima }} vagas.</small>
+      }
+      @if (localEvento.invalid && (localEvento.touched || formEvento.submitted)) {
+        <small class="erro">Selecione o local do evento.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="vagas-evento">Vagas</label>
+      <input
+        id="vagas-evento"
+        name="vagas"
+        type="number"
+        min="1"
+        [max]="capacidadeMaxima"
+        step="1"
+        [ngModel]="novoEvento.vagas"
+        (ngModelChange)="alterarVagas($event)"
+        #vagasEvento="ngModel"
+        required
+      />
+      @if (vagasEvento.invalid && (vagasEvento.touched || formEvento.submitted)) {
+        @if (vagasEvento.errors?.['required']) {
+          <small class="erro">Informe a quantidade de vagas.</small>
+        }
+      }
+      @if (erroVagas) {
+        <small class="erro">{{ erroVagas }}</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="email-responsavel">E-mail do responsável</label>
+      <input
+        id="email-responsavel"
+        name="emailResponsavel"
+        type="email"
+        [(ngModel)]="novoEvento.emailResponsavel"
+        #emailResponsavel="ngModel"
+        required
+        email
+      />
+      @if (emailResponsavel.invalid && (emailResponsavel.touched || formEvento.submitted)) {
+        @if (emailResponsavel.errors?.['required']) {
+          <small class="erro">Informe o e-mail do responsável.</small>
+        } @else {
+          <small class="erro">Informe um e-mail válido.</small>
+        }
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descricao-evento">Descrição</label>
+      <textarea id="descricao-evento" name="descricao" rows="3" [(ngModel)]="novoEvento.descricao"></textarea>
+    </div>
+
+    <button class="btn btn-primario" type="submit">Cadastrar evento</button>
+  </form>
+
+  <section class="lista-eventos" *ngIf="eventos.length">
+    <h3>Eventos cadastrados</h3>
+    <div class="eventos-grid">
+      <button
+        class="evento-card"
+        [class.selecionado]="eventoSelecionado?.id === evento.id"
+        *ngFor="let evento of eventos"
+        type="button"
+        (click)="selecionarEvento(evento)"
+      >
+        <strong>{{ evento.nome | titulo }}</strong>
+        <span>{{ evento.data ? (evento.data | date:'dd/MM/yyyy':'UTC') : 'Data não informada' }}</span>
+        <span>{{ evento.local }} · {{ evento.vagas }} vagas</span>
+        <span>Responsável: {{ evento.emailResponsavel }}</span>
+        <span>{{ evento.descricao | resumo:40 }}</span>
+        <span>{{ evento.participantes.length }} participante(s)</span>
+      </button>
+    </div>
+  </section>
+
+  <app-participante
+    *ngIf="eventoSelecionado as evento"
+    [evento]="evento"
+    (participanteCadastrado)="adicionarParticipante($event)"
+  ></app-participante>
+</section>

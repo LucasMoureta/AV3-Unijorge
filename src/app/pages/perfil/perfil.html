@@ -1,0 +1,46 @@
+<section class="perfil">
+  @if (carregandoPerfil) {
+    <p>Carregando perfil…</p>
+  }
+
+  @if (perfil(); as pessoa) {
+    <h2>Olá, {{ pessoa.firstName }} {{ pessoa.lastName }}</h2>
+    <p>Usuário: {{ pessoa.username }}</p>
+  }
+
+  @if (erroPerfil) {
+    <p class="erro" role="alert">{{ erroPerfil }}</p>
+  }
+
+  <section class="busca-cep" aria-labelledby="titulo-cep">
+    <h3 id="titulo-cep">Buscar endereço por CEP</h3>
+    <form (ngSubmit)="buscarCep()">
+      <label for="cep">CEP</label>
+      <div class="campo-cep">
+        <input
+          id="cep"
+          name="cep"
+          type="text"
+          inputmode="numeric"
+          autocomplete="postal-code"
+          placeholder="40140-110"
+          [(ngModel)]="cep"
+        />
+        <button type="submit" [disabled]="buscandoCep">
+          {{ buscandoCep ? 'Buscando…' : 'Buscar' }}
+        </button>
+      </div>
+    </form>
+
+    @if (erroCep) {
+      <p class="erro" role="alert">{{ erroCep }}</p>
+    }
+
+    @if (endereco(); as local) {
+      <address>
+        <p>{{ local.rua }}@if (local.bairro) {, {{ local.bairro }}}</p>
+        <p>{{ local.cidade }} - {{ local.uf }}</p>
+      </address>
+    }
+  </section>
+</section>

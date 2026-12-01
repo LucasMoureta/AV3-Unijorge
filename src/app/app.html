@@ -1,0 +1,26 @@
+<main class="app-shell">
+  <header class="app-header">
+    <h1 class="app-title">Agenda Unijorge</h1>
+
+    <nav class="app-nav" aria-label="Menu principal">
+      <a class="nav-link" routerLink="/home" routerLinkActive="ativo">Home</a>
+      <a class="nav-link" routerLink="/pessoas" routerLinkActive="ativo">Pessoas</a>
+      <a class="nav-link" routerLink="/empresa" routerLinkActive="ativo">Empresa</a>
+      <a class="nav-link" routerLink="/eventos" routerLinkActive="ativo">Eventos</a>
+      <a class="nav-link" routerLink="/formulario-padrao" routerLinkActive="ativo">Formulário Padrão</a>
+    </nav>
+
+    <div class="auth-actions" aria-label="Acesso à conta">
+      <a class="account-button" routerLink="/perfil" routerLinkActive="ativo">Perfil</a>
+      @if (auth.token()) {
+        <button class="account-button" type="button" (click)="sair()">Sair</button>
+      } @else {
+        <a class="account-button" routerLink="/entrar" routerLinkActive="ativo">Entrar</a>
+      }
+    </div>
+  </header>
+
+  <div class="app-content">
+    <router-outlet></router-outlet>
+  </div>
+</main>
